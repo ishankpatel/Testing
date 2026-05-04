@@ -1,0 +1,19 @@
+# Local working notes / fetched references
+_juku-readme.md
+_*.md
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+*.log
+
+# Node / build artifacts (just in case)
+node_modules/
+dist/
+build/
+.cache/

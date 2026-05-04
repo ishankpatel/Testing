@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>JUKU OPS &mdash; We find where your hours are leaking. Then we stop it.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-booting">
+
+<!-- ===========================================================
+     BOOT LOADER — cinematic intro
+     =========================================================== -->
+<div class="boot" id="boot" role="presentation" aria-hidden="true">
+  <div class="boot__bg"></div>
+  <div class="boot__grain"></div>
+
+  <svg class="boot__defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="boot-disp" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
+        <feGaussianBlur in="n" stdDeviation="1.6" result="sn"/>
+        <feDisplacementMap in="SourceGraphic" in2="sn" scale="70"
+                           xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="boot__center" id="boot-center">
+
+    <div class="boot__mark-wrap" id="boot-mark-wrap">
+      <span class="boot__halo" aria-hidden="true"></span>
+      <svg class="boot__mark" viewBox="0 0 96 96" aria-hidden="true">
+        <circle class="boot__ring-bg" cx="48" cy="48" r="38"/>
+        <circle class="boot__ring" cx="48" cy="48" r="38"/>
+        <circle class="boot__dot" cx="48" cy="29" r="6"/>
+      </svg>
+    </div>
+
+    <h1 class="boot__word" aria-label="JUKU OPS">
+      <span class="boot__char-mask"><span class="boot__char">J</span></span>
+      <span class="boot__char-mask"><span class="boot__char">U</span></span>
+      <span class="boot__char-mask"><span class="boot__char">K</span></span>
+      <span class="boot__char-mask"><span class="boot__char">U</span></span>
+      <span class="boot__char-gap" aria-hidden="true"></span>
+      <span class="boot__char-mask"><span class="boot__char">O</span></span>
+      <span class="boot__char-mask"><span class="boot__char">P</span></span>
+      <span class="boot__char-mask"><span class="boot__char">S</span></span>
+    </h1>
+
+    <div class="boot__sub">
+      <span class="boot__sub-prompt">&gt;</span>
+      <span class="boot__sub-text">initializing operations</span>
+      <span class="boot__cursor" aria-hidden="true"></span>
+    </div>
+
+    <div class="boot__bar" aria-hidden="true">
+      <span class="boot__bar-fill"></span>
+    </div>
+
+    <p class="boot__tag">We find where your hours are leaking.</p>
+  </div>
+
+  <div class="boot__shutter" aria-hidden="true"></div>
+</div>
+
+<!-- ===========================================================
+     SVG defs: high-strength liquid glass refraction
+     =========================================================== -->
+<svg class="sr-only" aria-hidden="true">
+  <defs>
+    <filter id="lg-water" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="3" seed="9" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="90"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="lg-card" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="3" seed="5" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2" result="softNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="55"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="logo-mark" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.5"/>
+      <circle cx="18" cy="11" r="2.6" fill="currentColor"/>
+    </symbol>
+    <!-- Service icons (24x24, stroke=currentColor, line style) -->
+    <symbol id="ic-lift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/><path d="M5 21h14"/>
+    </symbol>
+    <symbol id="ic-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
+    </symbol>
+    <symbol id="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>
+    </symbol>
+    <symbol id="ic-balance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v18"/><path d="M5 21h14"/><path d="M3 9l4-6 4 6"/><path d="M13 9l4-6 4 6"/><path d="M3 9c0 2.2 1.8 4 4 4s4-1.8 4-4"/><path d="M13 9c0 2.2 1.8 4 4 4s4-1.8 4-4"/>
+    </symbol>
+    <symbol id="ic-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8 14h2v3"/><path d="M14 14h2v3"/>
+    </symbol>
+    <symbol id="ic-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M12 5v2"/><path d="M12 17v2"/><path d="M5 12h2"/><path d="M17 12h2"/><path d="M7 7l1.5 1.5"/><path d="M15.5 15.5L17 17"/><path d="M7 17l1.5-1.5"/><path d="M15.5 8.5L17 7"/>
+    </symbol>
+    <symbol id="ic-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12h4l3-9 4 18 3-9h4"/>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l8 3v5c0 5-3.5 9.5-8 10-4.5-.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>
+    </symbol>
+    <!-- Step number frame -->
+    <symbol id="ic-step-frame" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="2" y="2" width="56" height="56" rx="8"/>
+    </symbol>
+    <!-- Spreadsheet / Excel grid -->
+    <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M3 9h18"/><path d="M3 15h18"/>
+      <path d="M9 3v18"/><path d="M15 3v18"/>
+    </symbol>
+    <!-- Data sparkle / cleaning -->
+    <symbol id="ic-clean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/>
+      <path d="M5.6 5.6l2.1 2.1"/><path d="M16.3 16.3l2.1 2.1"/>
+      <path d="M5.6 18.4l2.1-2.1"/><path d="M16.3 7.7l2.1-2.1"/>
+      <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Power-on overlay: page is grayscale until the boot mark lands on the nav -->
+<div class="power-on" id="power-on" aria-hidden="true">
+  <div class="power-on__scan"></div>
+</div>
+
+<!-- ===========================================================
+     Backdrop
+     =========================================================== -->
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="backdrop" aria-hidden="true">
+  <div class="starfield"></div>
+  <span class="blob blob--lime"></span>
+  <span class="blob blob--violet"></span>
+  <div class="horizon"></div>
+  <div class="grid-veil"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- ===========================================================
+     Nav
+     =========================================================== -->
+<header class="nav">
+  <div class="nav__inner glass glass--pill">
+    <a href="#top" class="brand" aria-label="JUKU OPS home">
+      <svg class="brand__mark"><use href="#logo-mark"/></svg>
+      <span class="brand__word">JUKU OPS</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#services">Services</a>
+      <a href="#examples">Examples</a>
+      <a href="#process">How we work</a>
+      <a href="#who">Who we work with</a>
+    </nav>
+    <a href="#contact" class="btn btn--primary">Book a Free Call</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===========================================================
+       HERO — JUKU OPS positioning
+       =========================================================== -->
+  <section class="hero">
+    <span class="kicker"><span class="pulse"></span> Boutique automation &amp; AI delivery</span>
+    <h1 class="hero__title">
+      <span class="word">We</span> <span class="word">find</span> <span class="word">where</span> <span class="word">your</span> <span class="word">hours</span> <span class="word">are</span> <span class="word">leaking.</span>
+      <em><span class="word">Then</span> <span class="word">we</span> <span class="word">stop</span> <span class="word">it.</span></em>
+    </h1>
+    <p class="hero__sub">
+      JUKU OPS builds custom automation and AI tools for growing businesses
+      &mdash; deployed in <strong>weeks, not quarters</strong>, at a
+      <strong>fraction</strong> of what larger firms charge. We map the
+      manual, repetitive, human-on-computer work inside your organization
+      and replace it with purpose-built tools. No bloated enterprise quotes.
+      No slidedecks. Just working solutions.
+    </p>
+    <div class="hero__cta">
+      <a href="#contact" class="btn btn--primary btn--lg">Book a Free 30-Minute Call <span aria-hidden="true">&rarr;</span></a>
+      <a href="#services" class="btn btn--ghost btn--lg">See what we build</a>
+    </div>
+
+    <ul class="hero__stats" role="list">
+      <li class="stat">
+        <span class="stat__label">[ TEAM&nbsp;01 ]</span>
+        <span class="stat__value" data-count="5" data-suffix="&ndash;500">0</span>
+        <span class="stat__sub">Employee size we serve</span>
+      </li>
+      <li class="stat">
+        <span class="stat__label">[ SHIP&nbsp;02 ]</span>
+        <span class="stat__value" data-count="2" data-suffix="&ndash;6 wks">0</span>
+        <span class="stat__sub">Typical engagement length</span>
+      </li>
+      <li class="stat">
+        <span class="stat__label">[ COST&nbsp;03 ]</span>
+        <span class="stat__value" data-count="75" data-suffix="%">0%</span>
+        <span class="stat__sub">Less than enterprise quotes</span>
+      </li>
+      <li class="stat">
+        <span class="stat__label">[ DISC&nbsp;04 ]</span>
+        <span class="stat__value">FREE</span>
+        <span class="stat__sub">30-min call. No commitment.</span>
+      </li>
+    </ul>
+
+    <a href="#problem" class="scroll-cue" aria-label="Scroll to the problem">
+      <span class="scroll-cue__line"></span>
+      <span class="scroll-cue__txt">SCROLL</span>
+    </a>
+  </section>
+
+  <!-- ===========================================================
+       PROBLEM — three signs the hours are leaking
+       =========================================================== -->
+  <section id="problem" class="section">
+    <header class="section__head">
+      <span class="kicker">Why teams call us</span>
+      <h2>Three signs your team is bleeding hours.</h2>
+      <p>If any of these sound like your operation, you&rsquo;re in the right place.</p>
+    </header>
+
+    <div class="cards cards--3">
+      <article class="glass glass--card problem">
+        <span class="problem__num">01</span>
+        <h3>Your team is doing work computers should do.</h3>
+        <p>Data entry. Copy-paste between systems. Manual reconciliation. Status checks. If a human is doing it on repeat, we can automate it.</p>
+      </article>
+
+      <article class="glass glass--card problem">
+        <span class="problem__num">02</span>
+        <h3>Your systems don&rsquo;t talk to each other.</h3>
+        <p>You built your stack tool by tool over the years. Now someone spends their day being the bridge between them. We build that bridge instead.</p>
+      </article>
+
+      <article class="glass glass--card problem">
+        <span class="problem__num">03</span>
+        <h3>You got a quote. It was absurd.</h3>
+        <p>Enterprise middleware vendors quoted you <strong>$100K&ndash;$1M</strong> and a six-month timeline. We deliver the same outcome in a fraction of the time. No overhead. No bloat. Just the work.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       PROCESS — how it works (renamed from "what-we-build" anchor)
+       =========================================================== -->
+  <section id="services-removed" class="section" hidden>
+    <header class="section__head">
+      <span class="kicker">What we build</span>
+      <h2>Removed.</h2>
+    </header>
+
+    <div class="cards cards--2 lanes">
+
+      <article class="glass glass--card glass--strong lane">
+        <header class="lane__head">
+          <span class="lane__num">Route 01</span>
+          <span class="lane__name">Lift the hours</span>
+        </header>
+        <h3>Take repetitive computer work off your team&rsquo;s plate.</h3>
+        <p class="lane__lede">
+          The work someone on your team has been doing the same way for years.
+          Software does it now. Your people are freed up for the work you
+          actually hired them for.
+        </p>
+        <div class="lane__sub">
+          <article class="lane__product">
+            <header class="lane__product-head">
+              <span class="lane__product-num">A</span>
+              <h4>Process Lifters</h4>
+            </header>
+            <p>Document classification, data entry, system-to-system sync, reconciliation, scheduled reporting. Replaces the keystrokes nobody on your team should be doing.</p>
+            <span class="lane__product-tag">Invoices &middot; claims &middot; statements &middot; exports</span>
+          </article>
+          <article class="lane__product">
+            <header class="lane__product-head">
+              <span class="lane__product-num">B</span>
+              <h4>Workflow Tools</h4>
+            </header>
+            <p>Internal apps that absorb coordination work &mdash; intake forms, approval routers, ticket triagers, shared queues. Replaces the email chains and the spreadsheets pretending to be apps.</p>
+            <span class="lane__product-tag">Intake &middot; routing &middot; approvals &middot; queues</span>
+          </article>
+        </div>
+      </article>
+
+      <article class="glass glass--card glass--strong lane">
+        <header class="lane__head">
+          <span class="lane__num">Route 02</span>
+          <span class="lane__name">Build the new thing</span>
+        </header>
+        <h3>Tools you&rsquo;ve been asking IT for since 2021.</h3>
+        <p class="lane__lede">
+          The dashboard, the assistant, the live read on the business that
+          didn&rsquo;t exist before. Built around your team&rsquo;s actual
+          work, not a generic SaaS template.
+        </p>
+        <div class="lane__sub">
+          <article class="lane__product">
+            <header class="lane__product-head">
+              <span class="lane__product-num">C</span>
+              <h4>Insight Engines</h4>
+            </header>
+            <p>Live operations dashboards, anomaly detection, continuous data products. Pulls from every system you already run; surfaces what&rsquo;s drifting in plain English.</p>
+            <span class="lane__product-tag">Dashboards &middot; KPIs &middot; alerts &middot; anomalies</span>
+          </article>
+          <article class="lane__product">
+            <header class="lane__product-head">
+              <span class="lane__product-num">D</span>
+              <h4>AI Layers</h4>
+            </header>
+            <p>Drop AI into systems you already use. Drafts, summaries, screening, search, classification &mdash; trained on your documents, your tone, your rules. Always behind a human review queue.</p>
+            <span class="lane__product-tag">Drafting &middot; summarizing &middot; screening &middot; search</span>
+          </article>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       SERVICES — 8-card grid per README
+       =========================================================== -->
+  <section id="services" class="section">
+    <header class="section__head">
+      <span class="kicker">What we build</span>
+      <h2>Eight kinds of work we replace with tools and solutions.</h2>
+      <p>Pick one. Pick three. Most engagements bundle a few of these into a single solution that fits the way your team actually works.</p>
+    </header>
+
+    <div class="services-grid">
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-lift"/></svg></span>
+        <h3>Process Lifting</h3>
+        <p>The repetitive desk work nobody should be doing. Approvals, routing, status checks, repeat keystrokes, balance ties, monthly closes. We lift the whole loop off your team.</p>
+      </article>
+
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-clean"/></svg></span>
+        <h3>Data Cleaning &amp; Entry</h3>
+        <p>The raw export from your system that nobody trusts. We dedupe, normalize, validate, fill the gaps, and push it into the system of record on a schedule you set. No more &ldquo;clean the file before you can use it&rdquo;.</p>
+      </article>
+
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-doc"/></svg></span>
+        <h3>Document Classification</h3>
+        <p>Invoices, claims, applications, statements. Each one read, tagged, and routed to the right queue automatically. Key fields pre-extracted before a human ever opens it.</p>
+      </article>
+
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-balance"/></svg></span>
+        <h3>Reconciliations &amp; Checks</h3>
+        <p>Statement-to-ledger ties, three-way matches, balance checks, exception queues. The Friday afternoon ritual becomes a dashboard that flags the only line that actually needs your eyes.</p>
+      </article>
+
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-grid"/></svg></span>
+        <h3>Excel &amp; Recurring Reports</h3>
+        <p>The 30-tab workbook someone built in 2019 that nobody else can touch. The mapping that takes a week each quarter. The monthly export &amp; reformat job. Replaced with a solution that runs on its own and ships the same file out.</p>
+      </article>
+
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-ai"/></svg></span>
+        <h3>AI Chat Assistants</h3>
+        <p>HIPAA &amp; BAA-compliant chat assistants trained on your documents, your tone, your rules. Drafts, summarizes, screens, answers, looks things up &mdash; through a chat interface your team already knows how to use. Always behind a human review queue.</p>
+      </article>
+
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-pulse"/></svg></span>
+        <h3>Live Dashboards</h3>
+        <p>Real-time read on the operation in the language your team already uses. Pulled from every system you run; surfaces what&rsquo;s drifting before it shows up in next month&rsquo;s numbers.</p>
+      </article>
+
+      <article class="glass glass--card service">
+        <span class="service__icon"><svg><use href="#ic-shield"/></svg></span>
+        <h3>Compliance-Ready Delivery</h3>
+        <p>Every solution can be wrapped in BAA-eligible, audit-trailed, US-hosted infrastructure. Healthcare, government, finance, legal &mdash; the controls you need are baked into the build, not bolted on after.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       BIG CALLOUT — Get a market quote. Then get ours.
+       =========================================================== -->
+  <section class="section section--callout">
+    <article class="glass glass--card glass--strong big-callout">
+      <span class="big-callout__kicker">Cost transparency</span>
+      <h2 class="big-callout__title">Get a market quote.<br/><em>Then get ours.</em></h2>
+      <p class="big-callout__sub">
+        Bring us any quote from a traditional dev shop or consultancy.
+        We&rsquo;ll show you the math, line by line, and deliver the same outcome
+        in <strong>2&ndash;6 weeks</strong> at <strong>up to 75% less</strong>.
+        Same outcome. Better review. Fraction of the labor.
+      </p>
+      <a href="#contact" class="btn btn--primary btn--lg">Send us your quote <span aria-hidden="true">&rarr;</span></a>
+    </article>
+  </section>
+
+  <!-- ===========================================================
+       EXAMPLES — six per README spec
+       =========================================================== -->
+  <section id="examples" class="section">
+    <header class="section__head">
+      <span class="kicker">Examples</span>
+      <h2>Real outcomes. Honest timelines.</h2>
+      <p>Six examples of the kind of work a team like yours brings us. For each &mdash; the manual workflow we&rsquo;d replace, the solution we&rsquo;d configure, and a timeline we commit to in writing.</p>
+    </header>
+
+    <div class="cards cards--3">
+
+      <!-- 1 Healthcare / Personal Care -->
+      <article class="glass glass--card example">
+        <header class="example__head">
+          <span class="chip chip--sector">Healthcare &middot; Personal Care</span>
+          <span class="chip chip--time">6 weeks</span>
+        </header>
+        <h3>Caregiver scheduling &amp; visit logging</h3>
+        <div class="example__block example__block--problem">
+          <span class="example__label">The current way</span>
+          <p>Schedulers building weekly rosters in spreadsheets, calling caregivers to confirm visits, then re-keying visit notes into the EMR. 30+ hours per week per scheduler.</p>
+        </div>
+        <div class="example__block example__block--solution">
+          <span class="example__label">What we&rsquo;d build</span>
+          <p>Mobile-first roster + visit log. Caregivers confirm and log on their phone; office sees live status; EMR sync runs automatically. BAA-covered, HIPAA aligned.</p>
+        </div>
+        <footer class="example__foot">
+          <span class="example__foot-label">Typical timeline</span>
+          <span class="example__foot-value">6 weeks</span>
+        </footer>
+      </article>
+
+      <!-- 2 Insurance / Regional -->
+      <article class="glass glass--card example">
+        <header class="example__head">
+          <span class="chip chip--sector">Insurance &middot; Regional carrier</span>
+          <span class="chip chip--time">4 weeks</span>
+        </header>
+        <h3>Claims intake &amp; routing</h3>
+        <div class="example__block example__block--problem">
+          <span class="example__label">The current way</span>
+          <p>Four staff routing inbound claim PDFs and emails for full days before adjusters see them. 5-day lag from receipt to triage; misroutes surface as escalations a week later.</p>
+        </div>
+        <div class="example__block example__block--solution">
+          <span class="example__label">What we&rsquo;d build</span>
+          <p>Document classifier + auto-router. Identifies claim type, severity, urgency &mdash; pushes to the right adjuster with key fields pre-extracted. Same-day triage.</p>
+        </div>
+        <footer class="example__foot">
+          <span class="example__foot-label">Typical timeline</span>
+          <span class="example__foot-value">4 weeks</span>
+        </footer>
+      </article>
+
+      <!-- 3 PE Investment Mgmt -->
+      <article class="glass glass--card example">
+        <header class="example__head">
+          <span class="chip chip--sector">PE &middot; Investment Management</span>
+          <span class="chip chip--time">6 weeks</span>
+        </header>
+        <h3>Portfolio KPI consolidation</h3>
+        <div class="example__block example__block--problem">
+          <span class="example__label">The current way</span>
+          <p>Analyst spending three days a month pulling KPIs from twelve portfolio companies into one LP deck. Partners always seeing a snapshot already one revision behind.</p>
+        </div>
+        <div class="example__block example__block--solution">
+          <span class="example__label">What we&rsquo;d build</span>
+          <p>One ingestion schema + live dashboard. Portfolio companies sync in. Partners see live numbers with variance flags and one-click export to the LP deck.</p>
+        </div>
+        <footer class="example__foot">
+          <span class="example__foot-label">Typical timeline</span>
+          <span class="example__foot-value">6 weeks</span>
+        </footer>
+      </article>
+
+      <!-- 4 Staffing -->
+      <article class="glass glass--card example">
+        <header class="example__head">
+          <span class="chip chip--sector">Staffing</span>
+          <span class="chip chip--time">4 weeks</span>
+        </header>
+        <h3>Candidate-to-placement pipeline</h3>
+        <div class="example__block example__block--problem">
+          <span class="example__label">The current way</span>
+          <p>Recruiters working out of three different ATSs and a spreadsheet of "real" pipeline. Daily standup spent reading status from chat threads instead of the system.</p>
+        </div>
+        <div class="example__block example__block--solution">
+          <span class="example__label">What we&rsquo;d build</span>
+          <p>Internal pipeline view that pulls candidates from all three ATSs, scores recency &amp; fit, and surfaces the day&rsquo;s actual priority list. Updates write back automatically.</p>
+        </div>
+        <footer class="example__foot">
+          <span class="example__foot-label">Typical timeline</span>
+          <span class="example__foot-value">4 weeks</span>
+        </footer>
+      </article>
+
+      <!-- 5 Home Services -->
+      <article class="glass glass--card example">
+        <header class="example__head">
+          <span class="chip chip--sector">Home Services</span>
+          <span class="chip chip--time">2 weeks</span>
+        </header>
+        <h3>Quote-to-invoice automation</h3>
+        <div class="example__block example__block--problem">
+          <span class="example__label">The current way</span>
+          <p>Owner-operator spending evenings turning quoted work into invoices, chasing payments, then keying everything into QuickBooks. Two hours a night, seven nights a week.</p>
+        </div>
+        <div class="example__block example__block--solution">
+          <span class="example__label">What we&rsquo;d build</span>
+          <p>One-click flow: quote accepted &rarr; invoice generated &rarr; payment link sent &rarr; QuickBooks updated. Tablet-friendly.</p>
+        </div>
+        <footer class="example__foot">
+          <span class="example__foot-label">Typical timeline</span>
+          <span class="example__foot-value">2 weeks</span>
+        </footer>
+      </article>
+
+      <!-- 6 Legal -->
+      <article class="glass glass--card example">
+        <header class="example__head">
+          <span class="chip chip--sector">Legal</span>
+          <span class="chip chip--time">4 weeks</span>
+        </header>
+        <h3>Discovery document review assistant</h3>
+        <div class="example__block example__block--problem">
+          <span class="example__label">The current way</span>
+          <p>Associates manually reading thousands of discovery PDFs, tagging by issue, and exporting to a privilege log. Most of the work is the same five categories repeated.</p>
+        </div>
+        <div class="example__block example__block--solution">
+          <span class="example__label">What we&rsquo;d build</span>
+          <p>AI-assisted first-pass review. Pre-tags every doc by issue, flags privilege candidates, drafts the log entry. Associate reviews and approves &mdash; never auto-publishes.</p>
+        </div>
+        <footer class="example__foot">
+          <span class="example__foot-label">Typical timeline</span>
+          <span class="example__foot-value">4 weeks</span>
+        </footer>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       PROCESS — five steps per README
+       =========================================================== -->
+  <section id="process" class="section">
+    <header class="section__head">
+      <span class="kicker">How we work</span>
+      <h2>Five steps. No surprises.</h2>
+      <p>From the free discovery call through handoff &mdash; this is how every JUKU OPS engagement runs. Timelines flex with scope; the steps never do. Quoted honestly, and we&rsquo;d rather come in early than slip a date.</p>
+    </header>
+
+    <ol class="timeline">
+      <li class="tl__item">
+        <span class="tl__dot"></span>
+        <article class="glass glass--card tl__card">
+          <header class="tl__head">
+            <span class="tl__week">Step 01</span>
+            <span class="tl__phase">Free Call</span>
+          </header>
+          <h3>30-minute discovery call</h3>
+          <p>Tell us where the hours are leaking. We&rsquo;ll tell you in plain English whether the right tool or solution can fix it &mdash; and roughly what it&rsquo;ll cost &mdash; before either of us signs anything. Free. No commitment.</p>
+        </article>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__dot"></span>
+        <article class="glass glass--card tl__card">
+          <header class="tl__head">
+            <span class="tl__week">Step 02</span>
+            <span class="tl__phase">Map</span>
+          </header>
+          <h3>Map the hour-leak</h3>
+          <p>A few days inside your operations &mdash; on-site or screen-share. We watch the workflow, capture the data flows, and write a one-page solution spec your team signs off on before we touch a keyboard.</p>
+        </article>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__dot"></span>
+        <article class="glass glass--card tl__card">
+          <header class="tl__head">
+            <span class="tl__week">Step 03</span>
+            <span class="tl__phase">Configure</span>
+          </header>
+          <h3>Configure the solution</h3>
+          <p>We configure and refine the solution to fit your operation. Your domain experts review the outputs daily. No big-bang launch &mdash; confidence grows alongside trust. Daily 10-minute checkpoint, never a 60-minute status meeting.</p>
+        </article>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__dot"></span>
+        <article class="glass glass--card tl__card">
+          <header class="tl__head">
+            <span class="tl__week">Step 04</span>
+            <span class="tl__phase">Deploy &amp; Monitor</span>
+          </header>
+          <h3>Deploy &amp; monitor</h3>
+          <p>The solution goes live behind a human approval queue. Every action logged, scored, and reversible. We monitor through the first weeks of live operation, with a dashboard showing hours-saved &mdash; in real time, in plain English.</p>
+        </article>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__dot tl__dot--live"></span>
+        <article class="glass glass--card tl__card tl__card--highlight">
+          <header class="tl__head">
+            <span class="tl__week">Step 05</span>
+            <span class="tl__phase">Handoff &amp; Ongoing Support</span>
+          </header>
+          <h3>Handoff &amp; ongoing support</h3>
+          <p>Your team takes the keys. We stay on a flat monthly retainer for hosting, monitoring, and continuous improvements. Quarterly off-ramp. Cancel any quarter, take everything with you. No lock-in.</p>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===========================================================
+       WHY JUKU OPS — three reasons we charge less
+       =========================================================== -->
+  <section class="section">
+    <header class="section__head">
+      <span class="kicker">Why JUKU OPS</span>
+      <h2>Three reasons we charge less.</h2>
+      <p>And we&rsquo;re happy to be transparent about all three.</p>
+    </header>
+
+    <div class="cards cards--3">
+      <article class="glass glass--card why">
+        <span class="why__num">01</span>
+        <h3>No firm overhead</h3>
+        <p>No partner margin, no bench, no quarterly utilization targets, no glass-tower lease. Just senior practitioners shipping tools and solutions directly to the people who use them.</p>
+      </article>
+
+      <article class="glass glass--card why">
+        <span class="why__num">02</span>
+        <h3>AI-accelerated delivery</h3>
+        <p>You&rsquo;ve heard AI is making work easier. We&rsquo;ve actually rebuilt our delivery process around it. The repeatable parts that used to take a junior engineer a week now take hours &mdash; and every minute we save shows up directly in your quote. Same outcome, same review, fraction of the labor. The savings are yours, not ours.</p>
+      </article>
+
+      <article class="glass glass--card why">
+        <span class="why__num">03</span>
+        <h3>A small team of specialists</h3>
+        <p>You&rsquo;re paying for a small team of senior specialists who harness AI to deliver solutions efficiently. No HR layers. No junior bench. No account managers. No overhead you don&rsquo;t see. Every dollar you spend goes to the people doing the work &mdash; not the org chart around them.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       WHO WE WORK WITH — fit / industries / not the right fit
+       =========================================================== -->
+  <section id="who" class="section">
+    <header class="section__head">
+      <span class="kicker">Who we work with</span>
+      <h2>We pick our clients carefully &mdash; and we say so up front.</h2>
+      <p>If this sounds like you, we should talk. If it doesn&rsquo;t, we&rsquo;ll save us both the call.</p>
+    </header>
+
+    <div class="cards cards--3 who-grid">
+      <article class="glass glass--card whofor whofor--fit">
+        <header class="whofor__head">
+          <span class="whofor__chip whofor__chip--fit">Right fit</span>
+        </header>
+        <h3>You&rsquo;re a good fit if&hellip;</h3>
+        <ul class="check-list">
+          <li><strong>The buying decision happens in one or two rooms, not a committee.</strong></li>
+          <li>You&rsquo;re a 5&ndash;500 employee organization</li>
+          <li>You&rsquo;re running on systems you&rsquo;ve had for years</li>
+          <li>You want plain English, not enterprise sales theater</li>
+          <li>You&rsquo;ve been quoted absurd numbers and walked away</li>
+        </ul>
+      </article>
+
+      <article class="glass glass--card whofor whofor--industries">
+        <header class="whofor__head">
+          <span class="whofor__chip whofor__chip--industries">Industries</span>
+        </header>
+        <h3>Industries we support</h3>
+        <ul class="check-list check-list--bullet">
+          <li>Healthcare &amp; personal care services</li>
+          <li>Insurance &mdash; carriers and brokerages</li>
+          <li>Private equity &amp; investment management</li>
+          <li>Staffing &amp; recruiting</li>
+          <li>Home services &amp; trades</li>
+          <li>Legal services</li>
+          <li>Manufacturing &amp; distribution</li>
+          <li>State &amp; local government</li>
+        </ul>
+      </article>
+
+      <article class="glass glass--card whofor whofor--notfit">
+        <header class="whofor__head">
+          <span class="whofor__chip whofor__chip--notfit">Not the right fit</span>
+        </header>
+        <h3>We&rsquo;re honestly not for you if&hellip;</h3>
+        <ul class="check-list check-list--cross">
+          <li>You need a Fortune 500 brand on the proposal</li>
+          <li>You want a 90-page response to an RFP</li>
+          <li>You&rsquo;re looking for a body shop &mdash; we don&rsquo;t do staff aug</li>
+          <li>The decision lives across 7+ stakeholders and 6 months</li>
+        </ul>
+        <p class="whofor__aside">
+          <strong>Already on enterprise middleware?</strong> Not a blocker. We harness AI to make integrations easier than the original vendor&rsquo;s services team would. Bring it on.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       QUOTE — Operations Lead, Personal Care Services, NC
+       =========================================================== -->
+  <section class="section quote-section">
+    <article class="glass glass--card quote">
+      <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+      <blockquote>
+        We expected a slide deck and a six-month timeline. We got a working
+        scheduling solution in about six weeks that&rsquo;s now used by every
+        caregiver on our team. Came in well under the quote we had from a
+        larger firm. Our office staff finally gets to focus on the people
+        we serve.
+      </blockquote>
+      <footer class="quote__by">
+        <span class="quote__name">Operations Lead</span>
+        <span class="quote__where">Personal Care Services &middot; North Carolina</span>
+      </footer>
+    </article>
+  </section>
+
+  <!-- ===========================================================
+       CONTACT FORM — per README spec
+       =========================================================== -->
+  <section id="contact" class="section">
+    <article class="glass glass--card glass--strong contact">
+      <header class="contact__head">
+        <span class="kicker">Book a free 30-minute call</span>
+        <h2>Show us where the hours are leaking.</h2>
+        <p>
+          Tell us a little about your operation. We&rsquo;ll reply within 24
+          hours with a calendar link &mdash; or, if it&rsquo;s not a fit,
+          we&rsquo;ll tell you that too. No procurement decks. No 90-page
+          proposals. Just a reply.
+        </p>
+      </header>
+
+      <form class="contact__form" onsubmit="event.preventDefault(); alert('Thanks. We will reply within 24 hours.');">
+        <div class="contact__row">
+          <label class="field">
+            <span class="field__label">Full name</span>
+            <input type="text" name="name" required autocomplete="name" placeholder="Jane Operator"/>
+          </label>
+          <label class="field">
+            <span class="field__label">Company</span>
+            <input type="text" name="company" required autocomplete="organization" placeholder="Acme Operations"/>
+          </label>
+        </div>
+
+        <div class="contact__row">
+          <label class="field">
+            <span class="field__label">Industry</span>
+            <select name="industry" required>
+              <option value="">Select one&hellip;</option>
+              <option>Healthcare / Personal Care</option>
+              <option>Insurance</option>
+              <option>Private Equity / Investment Mgmt</option>
+              <option>Staffing</option>
+              <option>Home Services</option>
+              <option>Legal</option>
+              <option>Manufacturing / Distribution</option>
+              <option>Government / Public Sector</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="you@company.com"/>
+          </label>
+        </div>
+
+        <div class="contact__row">
+          <label class="field">
+            <span class="field__label">Phone (optional)</span>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="+1 (555) 555-0100"/>
+          </label>
+          <label class="field">
+            <span class="field__label">How did you hear about us?</span>
+            <input type="text" name="source" placeholder="Referral, search, LinkedIn&hellip;"/>
+          </label>
+        </div>
+
+        <label class="field field--full">
+          <span class="field__label">Where are the hours leaking?</span>
+          <textarea name="leak" rows="4" placeholder="Tell us about the manual work, the tool you wish existed, or the quote you&rsquo;ve been given&hellip;"></textarea>
+        </label>
+
+        <label class="field field--check">
+          <input type="checkbox" name="discovery" value="yes"/>
+          <span>Skip the free call &mdash; book a paid <strong>$500 deep-dive discovery</strong> instead (90 min, written summary &amp; rough scope delivered within 48 hours).</span>
+        </label>
+
+        <div class="contact__actions">
+          <button type="submit" class="btn btn--primary btn--lg">Send &amp; book my call <span aria-hidden="true">&rarr;</span></button>
+          <p class="contact__note">BAA available upon request &middot; US-based engineering &middot; Reply within 24 hours.</p>
+        </div>
+      </form>
+    </article>
+  </section>
+
+  <footer class="footer">
+    <a href="#top" class="brand brand--footer">
+      <svg class="brand__mark"><use href="#logo-mark"/></svg>
+      <span class="brand__word">JUKU OPS</span>
+    </a>
+    <span class="footer__meta">
+      &copy; 2026 JUKU OPS &middot;
+      We find where your hours are leaking. Then we stop it. &middot;
+      BAA Available Upon Request
+    </span>
+    <span class="footer__links">
+      <a href="mailto:info@jukuops.com">info@jukuops.com</a>
+      <a href="#services">Services</a>
+      <a href="#examples">Examples</a>
+      <a href="#process">How we work</a>
+      <a href="#contact">Contact</a>
+    </span>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
